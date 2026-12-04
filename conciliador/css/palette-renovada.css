@@ -1,0 +1,26 @@
+/* Shared corporate palette: sapphire, midnight, champagne. Status colors live in tokens.css. */
+:root {
+  --bg:#fff; --surface:#fff; --surface-2:#f5f5f6; --soft:#e4e6e9; --ink:#262a32; --muted:#4a5878; --line:#d5deee;
+  --accent:#15439a; --accent-strong:#244c80; --accent-ink:#fff; --accent-tint:#edf1f7;
+  --hero-bg:#09162e; --hero-ink:#fff; --hero-muted:#dce5f1; --hero-line:#6682a6; --hero-accent:#c5a572; --hero-chip:#244c80; --amber:#c5a572;
+  --brand-navy:#09162e; --brand-sapphire:#244c80; --brand-gold:#c5a572;
+  --radius-sm:4px; --radius-md:4px; --radius-lg:6px; --radius-xl:6px; --shadow-sm:none; --shadow-md:none;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,Menlo,Consolas,monospace;
+  --motion-fast:180ms; --motion-ease:cubic-bezier(.22,.75,.25,1);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) {
+    --bg:#09162e; --surface:#14243e; --surface-2:#1b2d49; --soft:#202c43; --ink:#edf3ff; --muted:#b8c9e0; --line:#40516c;
+    --accent:#a9c4f5; --accent-strong:#dce6f7; --accent-ink:#09162e; --accent-tint:#202c43;
+    --hero-bg:#09162e; --hero-muted:#dce5f1; --hero-line:#6682a6; --hero-accent:#c5a572; --hero-chip:#244c80;
+    --shadow-sm:none; --shadow-md:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#09162e; --surface:#14243e; --surface-2:#1b2d49; --soft:#202c43; --ink:#edf3ff; --muted:#b8c9e0; --line:#40516c;
+  --accent:#a9c4f5; --accent-strong:#dce6f7; --accent-ink:#09162e; --accent-tint:#202c43;
+  --hero-bg:#09162e; --hero-muted:#dce5f1; --hero-line:#6682a6; --hero-accent:#c5a572; --hero-chip:#244c80;
+  --shadow-sm:none; --shadow-md:none;
+}

@@ -1,0 +1,5 @@
+# robots.txt — EDITAR: reemplaza el dominio por el real
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aconsultoria.co/sitemap.xml

@@ -1,0 +1,120 @@
+/**
+ * tokens.css
+ * ---------------------------------------------------------------------------
+ * Variables de diseño (colores, radios, sombras, tipografías).
+ *
+ * Regla del proyecto: ningún otro archivo CSS escribe colores a mano. Todo sale
+ * de aquí, así el tema claro y el oscuro se mantienen en un solo lugar.
+ *
+ * Cómo se elige el tema:
+ *   1. Bloque `:root` ........................ tema claro (por defecto).
+ *   2. `prefers-color-scheme: dark` .......... tema oscuro si el sistema lo pide
+ *                                              y el usuario no fijó "light".
+ *   3. `[data-theme="dark"]` ................. tema oscuro forzado con el botón.
+ *   (El atributo `data-theme="light"` fuerza el claro aunque el sistema sea oscuro.)
+ */
+
+:root {
+  /* Superficies */
+  --bg: #eef3fb;
+  --glow: rgba(36,76,128, 0.16);
+  --surface: #ffffff;
+  --surface-2: #f6f8fd;
+  --soft: #e4ecfa;
+
+  /* Texto y bordes */
+  --ink: #262a32;
+  --muted: #4a5878;
+  --line: #d5deee;
+
+  /* Acento (azul corporativo) */
+  --accent: #15439a;
+  --accent-strong: #0f3279;
+  --accent-ink: #ffffff;
+  --accent-tint: #dce6f7;
+
+  /* Banda de título (siempre oscura) */
+  --hero-bg: #0a1f4d;
+  --hero-ink: #ffffff;
+  --hero-muted: #a9c4f5;
+  --hero-line: #35588c;
+  --hero-accent: #a9c4f5;
+  --hero-chip: #173767;
+
+  /* Estados: bueno, malo, aviso */
+  --ok: #14845d;
+  --ok-bg: #daf2e6;
+  --bad: #c63f2e;
+  --bad-bg: #fbe5e0;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd3;
+  --amber: #e0a526;
+
+  /* Forma */
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 1px 2px rgba(11, 29, 34, 0.06);
+  --shadow-md: 0 1px 2px rgba(11, 29, 34, 0.05), 0 14px 30px -16px rgba(11, 29, 34, 0.22);
+
+  /* Tipografía */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09162d;
+    --glow: rgba(82,127,195, 0.1);
+    --surface: #122447;
+    --surface-2: #0d1d3b;
+    --soft: #1a315a;
+    --ink: #edf3ff;
+    --muted: #a9bce0;
+    --line: #34496d;
+    --accent: #81aafa;
+    --accent-strong: #a9c4f5;
+    --accent-ink: #071b43;
+    --accent-tint: #1b3767;
+    --hero-bg: #102650;
+    --hero-line: #365887;
+    --ok: #4cd39f;
+    --ok-bg: #12332a;
+    --bad: #ff8c7c;
+    --bad-bg: #3a1f1b;
+    --warn: #f0be62;
+    --warn-bg: #332a14;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 30px -16px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #09162d;
+  --glow: rgba(82,127,195, 0.1);
+  --surface: #122447;
+  --surface-2: #0d1d3b;
+  --soft: #1a315a;
+  --ink: #edf3ff;
+  --muted: #a9bce0;
+  --line: #34496d;
+  --accent: #81aafa;
+  --accent-strong: #a9c4f5;
+  --accent-ink: #071b43;
+  --accent-tint: #1b3767;
+  --hero-bg: #102650;
+  --hero-line: #365887;
+  --ok: #4cd39f;
+  --ok-bg: #12332a;
+  --bad: #ff8c7c;
+  --bad-bg: #3a1f1b;
+  --warn: #f0be62;
+  --warn-bg: #332a14;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 30px -16px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* Navegación corporativa del módulo */

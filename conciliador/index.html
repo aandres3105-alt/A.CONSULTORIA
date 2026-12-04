@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Conciliador bancario | A. Consultoria</title>
+<link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Tipografías corporativas y monoespaciada para cifras. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Estilos, en este orden: variables, base, componentes. -->
+<link href="css/tokens.css" rel="stylesheet"/>
+<link href="css/base.css" rel="stylesheet"/>
+<link href="css/components.css" rel="stylesheet"/>
+<link href="css/refinements.css" rel="stylesheet"/>
+<link href="css/experience.css" rel="stylesheet"/>
+<link href="css/palette-renovada.css" rel="stylesheet"/>
+<meta content="Compare extractos bancarios y movimientos contables de Excel con el conciliador de A. Consultoria." name="description"/><link href="https://www.aconsultoria.co/conciliador/" rel="canonical"/></head>
+<body>
+<div class="shell">
+<nav aria-label="Volver al sitio" class="corporate-nav"><a href="../herramientas.html">← Volver a Herramientas</a><a href="../index.html">A. Consultoria</a></nav>
+<!-- Barra superior: nombre y selector de tema -->
+<div class="topbar">
+<div class="logo"><img alt="A. Consultoria S A S" class="company-logo" src="../assets/img/logo-original.png"/><span class="product-label">/ Conciliador</span></div>
+<div aria-label="Tema de color" class="theme" id="theme" role="group">
+<button aria-label="Tema del sistema" aria-pressed="true" data-icon="auto" data-theme-set="system" type="button"></button>
+<button aria-label="Tema claro" aria-pressed="false" data-icon="sun" data-theme-set="light" type="button"></button>
+<button aria-label="Tema oscuro" aria-pressed="false" data-icon="moon" data-theme-set="dark" type="button"></button>
+</div>
+</div>
+<!-- Banda de título -->
+<header class="hero">
+<div class="hero-copy">
+<span class="eyebrow">Conciliación bancaria</span>
+<h1>Conciliador de extracto</h1>
+<p class="lede">Sube el extracto del banco y tu lista de movimientos. Busca cada movimiento del extracto en tu lista y te muestra cuáles todavía no registraste.</p>
+<div class="hero-chips">
+<span>Todo se procesa en tu navegador</span>
+<span>Excel o CSV</span>
+<span>Tolerancia de valor</span>
+</div>
+</div>
+<svg aria-label="Esquema: cada movimiento del extracto se enlaza con uno de tu lista; uno queda sin pareja" class="hero-art" role="img" viewbox="0 0 240 170">
+<g class="f-bar">
+<rect height="14" rx="7" width="76" x="8" y="18"></rect>
+<rect height="14" rx="7" width="76" x="8" y="52"></rect>
+<rect height="14" rx="7" width="76" x="8" y="86"></rect>
+<rect height="14" rx="7" width="76" x="8" y="120"></rect>
+<rect height="14" rx="7" width="76" x="156" y="18"></rect>
+<rect height="14" rx="7" width="76" x="156" y="52"></rect>
+<rect height="14" rx="7" width="76" x="156" y="86"></rect>
+</g>
+<path class="f-link" d="M84 25 C120 25 120 25 156 25"></path>
+<path class="f-link" d="M84 59 C120 59 120 93 156 93"></path>
+<path class="f-link" d="M84 93 C120 93 120 59 156 59"></path>
+<path class="f-miss" d="M84 127 L116 127"></path>
+<circle class="f-dot" cx="124" cy="127" r="4"></circle>
+<text class="f-label" x="8" y="156">Extracto</text>
+<text class="f-label" text-anchor="end" x="232" y="156">Tus movimientos</text>
+</svg>
+</header>
+<nav aria-label="Etapas de conciliación" class="workflow-nav"><a href="#h-files"><b>01</b><span>Cargar archivos</span></a><a href="#h-settings"><b>02</b><span>Configurar cruce</span></a><a href="#h-result"><b>03</b><span>Revisar resultados</span></a></nav>
+<!-- Aviso: datos de ejemplo (se oculta al subir el primer archivo) -->
+<div class="note" id="sample-note"><b>Ejemplo</b><span>Estás viendo datos de ejemplo. Al subir tus dos archivos Excel el cruce se actualiza al instante.</span></div>
+<!-- Paso 1: archivos -->
+<section aria-labelledby="h-files" class="step-block">
+<div class="step"><span class="n">1</span><div><h2 id="h-files">Sube tus dos archivos</h2><p class="step-sub">Arrastra cada Excel a su recuadro o haz clic para elegirlo.</p></div></div>
+<div class="panels">
+<section class="panel" id="panel-ext"></section>
+<section class="panel" id="panel-mov"></section>
+</div>
+<input accept=".xlsx,.xls,.csv" aria-hidden="true" class="vh" id="file-ext" tabindex="-1" type="file"/>
+<input accept=".xlsx,.xls,.csv" aria-hidden="true" class="vh" id="file-mov" tabindex="-1" type="file"/>
+</section>
+<!-- Paso 2: ajustes -->
+<section aria-labelledby="h-settings" class="step-block">
+<div class="step"><span class="n">2</span><div><h2 id="h-settings">Ajusta el cruce</h2><p class="step-sub">Define cuánta diferencia aceptas entre el banco y tu registro.</p></div></div>
+<div class="controls">
+<div class="ctl">
+<div class="ctl-text"><label for="tol-days">Tolerancia de fecha</label><p>Días de diferencia entre el banco y tu registro.</p></div>
+<div class="stepper">
+<button aria-label="Restar un día" id="days-minus" type="button">−</button>
+<input id="tol-days" inputmode="numeric" max="15" min="0" step="1" type="number" value="2"/>
+<button aria-label="Sumar un día" id="days-plus" type="button">+</button>
+<span class="unit">días</span>
+</div>
+</div>
+<div class="ctl">
+<div class="ctl-text"><label for="tol-amount">Diferencia de valor permitida</label><p>Es un máximo, no un valor fijo. Con $ 1 se acepta hasta $ 1 de diferencia (129.900 con 129.899 o 129.901). "Exacto" exige valores idénticos.</p></div>
+<div class="amount-row">
+<div class="money-input"><span>± $</span><input id="tol-amount" inputmode="decimal" max="10000" min="0" step="any" type="number" value="1"/></div>
+<div aria-label="Valores rápidos de ajuste" class="chips" id="amount-presets" role="group"></div>
+</div>
+</div>
+<label class="check">
+<input id="ignore-sign" type="checkbox"/>
+<span><b>Ignorar el signo del valor</b><small>Útil si un archivo guarda los egresos en positivo y el otro en negativo.</small></span>
+</label>
+<label class="check">
+<input id="use-party" type="checkbox"/>
+<span><b>Usar el tercero para desempatar</b><small>Si hay varios movimientos del mismo valor y día, se empareja el que tenga el mismo tercero (nombre o NIT). Necesita la columna "Tercero".</small></span>
+</label>
+<label class="check">
+<input id="use-description" type="checkbox"/>
+<span><b>Usar la descripción para desempatar</b><small>Apagado por defecto. Desempata por la descripción cuando el tercero no decide.</small></span>
+</label>
+</div>
+<div class="hint" hidden="" id="hint"></div>
+</section>
+<!-- Paso 3: resultado -->
+<section aria-labelledby="h-result" class="step-block">
+<div class="step"><span class="n">3</span><div><h2 id="h-result">Revisa el resultado</h2><p class="step-sub">Lo que falta por registrar aparece primero.</p></div></div>
+<div aria-live="polite" class="verdict" id="verdict"></div>
+<div class="results-body" hidden="" id="results-body">
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="toolbar">
+<input aria-label="Buscar en la tabla" id="search" placeholder="Buscar por descripción, valor o fecha" type="search"/>
+<span class="rows-count" id="rows-count"></span>
+<button class="btn btn-ghost" id="btn-copy" type="button"><span data-icon="copy"></span>Copiar tabla</button>
+<button class="btn btn-primary" id="btn-download" type="button"><span data-icon="download"></span>Descargar Excel</button>
+</div>
+<textarea aria-label="Texto de la tabla para copiar" class="copybox" hidden="" id="copybox" readonly=""></textarea>
+<div class="tablewrap" id="tablewrap"></div>
+</div>
+</section>
+<p class="foot">Los archivos se leen en tu navegador y no salen de él. Las fechas se interpretan como día/mes/año.</p>
+</div>
+<div class="toast" hidden="" id="toast"></div>
+<!-- Lector de Excel (SheetJS) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Módulos propios, en orden de dependencia. -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/workbook.js"></script>
+<script src="js/matcher.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/state.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/toast.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/upload.js"></script>
+<script src="js/ui/settings.js"></script>
+<script src="js/ui/export.js"></script>
+<script src="js/ui/results.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

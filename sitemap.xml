@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EDITAR: reemplaza el dominio por el real y actualiza <lastmod> al publicar cambios -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.aconsultoria.co/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.aconsultoria.co/blog.html</loc><priority>0.8</priority></url>
+  <url><loc>https://www.aconsultoria.co/blog/calendario-tributario.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.aconsultoria.co/blog/factura-electronica.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.aconsultoria.co/blog/persona-natural-o-sas.html</loc><priority>0.6</priority></url>
+  <url><loc>https://www.aconsultoria.co/herramientas.html</loc></url>
+  <url><loc>https://www.aconsultoria.co/conciliador/</loc></url>
+</urlset>
